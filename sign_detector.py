@@ -25,17 +25,20 @@ HAND_CONNECTIONS = [
     (13, 17), (0, 17), (17, 18), (18, 19), (19, 20)  # Pinky & Palm
 ]
 
-# Built-in Sign Language Dictionary (36 Common Sign Language Gestures)
+# Built-in Sign Language Dictionary (100 Common Sign Language Gestures across 10 Categories)
 SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
-    # --- 1. Nhóm Chào hỏi & Lịch sự (5) ---
+    # =========================================================================
+    # 1. Nhóm Chào hỏi (10)
+    # =========================================================================
     "hello": {
         "id": "hello",
         "label_vi": "Xin chào",
         "label_en": "Hello",
         "emoji": "👋",
         "category": "Chào hỏi",
+        "hands": 1,
         "how_to": "Giơ bàn tay mở rộng, xòe cả 5 ngón tay hướng lên trên.",
-        "color": "#3b82f6"
+        "color": "#3b82f6",
     },
     "thank_you": {
         "id": "thank_you",
@@ -43,8 +46,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Thank You",
         "emoji": "🙏",
         "category": "Chào hỏi",
-        "how_to": "Duỗi thẳng 5 ngón tay và khép sát 4 ngón chính vào nhau.",
-        "color": "#10b981"
+        "hands": 1,
+        "how_to": "Duỗi thẳng 5 ngón tay hướng lên và khép sát 4 ngón chính vào nhau.",
+        "color": "#10b981",
     },
     "peace": {
         "id": "peace",
@@ -52,8 +56,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Peace / Goodbye",
         "emoji": "✌️",
         "category": "Chào hỏi",
-        "how_to": "Giơ ngón trỏ và ngón giữa tách hình chữ V, các ngón còn lại gập xuống.",
-        "color": "#8b5cf6"
+        "hands": 1,
+        "how_to": "Giơ ngón trỏ và ngón giữa tách hình chữ V hướng lên, gập 3 ngón còn lại.",
+        "color": "#8b5cf6",
     },
     "sorry": {
         "id": "sorry",
@@ -61,8 +66,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Sorry",
         "emoji": "✊",
         "category": "Chào hỏi",
-        "how_to": "Nắm gọn cả 5 ngón tay thành nắm đấm trước ngực.",
-        "color": "#f59e0b"
+        "hands": 1,
+        "how_to": "Nắm gọn cả 5 ngón tay thành nắm đấm thẳng đứng trước ngực.",
+        "color": "#f59e0b",
     },
     "please": {
         "id": "please",
@@ -70,19 +76,73 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Please",
         "emoji": "🫳",
         "category": "Chào hỏi",
-        "how_to": "Mở cả 5 ngón tay và đặt bàn tay nằm ngang trước ngực.",
-        "color": "#06b6d4"
+        "hands": 1,
+        "how_to": "Mở cả 5 ngón tay và đặt bàn tay xoay ngang hướng sang trái trước ngực.",
+        "color": "#06b6d4",
+    },
+    "welcome": {
+        "id": "welcome",
+        "label_vi": "Chào mừng / Mời vào",
+        "label_en": "Welcome",
+        "emoji": "🤝",
+        "category": "Chào hỏi",
+        "hands": 1,
+        "how_to": "Mở cả 5 ngón tay và xoay bàn tay nằm ngang hướng sang phải như mời vào.",
+        "color": "#14b8a6",
+    },
+    "congratulations": {
+        "id": "congratulations",
+        "label_vi": "Chúc mừng / Vỗ tay",
+        "label_en": "Congratulations",
+        "emoji": "👏",
+        "category": "Chào hỏi",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng duỗi thẳng 5 ngón khép sát (Cảm ơn + Cảm ơn).",
+        "color": "#f59e0b",
+    },
+    "nice_to_meet": {
+        "id": "nice_to_meet",
+        "label_vi": "Rất vui được gặp bạn",
+        "label_en": "Nice to Meet You",
+        "emoji": "🤗",
+        "category": "Chào hỏi",
+        "hands": 2,
+        "how_to": "Hai tay: 1 tay mở xòe Xin chào kết hợp 1 tay giơ chữ V (Xin chào + Hòa bình).",
+        "color": "#3b82f6",
+    },
+    "see_you_again": {
+        "id": "see_you_again",
+        "label_vi": "Hẹn gặp lại",
+        "label_en": "See You Again",
+        "emoji": "🙌",
+        "category": "Chào hỏi",
+        "hands": 2,
+        "how_to": "Hai tay: Giơ chữ V bằng cả hai bàn tay cùng lúc (Tạm biệt + Tạm biệt).",
+        "color": "#8b5cf6",
+    },
+    "excuse_me": {
+        "id": "excuse_me",
+        "label_vi": "Xin phép / Thứ lỗi",
+        "label_en": "Excuse Me",
+        "emoji": "🙇",
+        "category": "Chào hỏi",
+        "hands": 2,
+        "how_to": "Hai tay: 1 bàn tay mở ngang Làm ơn kết hợp 1 bàn tay khép thẳng Cảm ơn.",
+        "color": "#06b6d4",
     },
 
-    # --- 2. Nhóm Phản hồi & Xác nhận (6) ---
+    # =========================================================================
+    # 2. Nhóm Phản hồi (10)
+    # =========================================================================
     "yes_good": {
         "id": "yes_good",
         "label_vi": "Đồng ý / Tốt",
         "label_en": "Yes / Good",
         "emoji": "👍",
         "category": "Phản hồi",
+        "hands": 1,
         "how_to": "Nắm 4 ngón tay lại và giơ ngón cái hướng thẳng lên trên.",
-        "color": "#22c55e"
+        "color": "#22c55e",
     },
     "no_bad": {
         "id": "no_bad",
@@ -90,8 +150,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "No / Dislike",
         "emoji": "👎",
         "category": "Phản hồi",
-        "how_to": "Nắm 4 ngón tay lại và chúc ngón cái hướng xuống dưới.",
-        "color": "#ef4444"
+        "hands": 1,
+        "how_to": "Nắm 4 ngón tay lại và chúc ngón cái hướng thẳng xuống dưới.",
+        "color": "#ef4444",
     },
     "ok": {
         "id": "ok",
@@ -99,8 +160,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "OK / Fine",
         "emoji": "👌",
         "category": "Phản hồi",
+        "hands": 1,
         "how_to": "Chạm đầu ngón cái và đầu ngón trỏ thành vòng tròn, duỗi thẳng 3 ngón còn lại.",
-        "color": "#0ea5e9"
+        "color": "#0ea5e9",
     },
     "correct": {
         "id": "correct",
@@ -108,8 +170,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Correct / Right",
         "emoji": "✅",
         "category": "Phản hồi",
-        "how_to": "Duỗi ngón cái và ngón trỏ tạo góc chữ L, gập 3 ngón giữa, áp út và út.",
-        "color": "#10b981"
+        "hands": 1,
+        "how_to": "Duỗi ngón cái và ngón trỏ tạo góc chữ L hướng lên, gập 3 ngón còn lại.",
+        "color": "#10b981",
     },
     "wrong": {
         "id": "wrong",
@@ -117,8 +180,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Wrong / False",
         "emoji": "❌",
         "category": "Phản hồi",
+        "hands": 1,
         "how_to": "Chỉ duỗi thẳng ngón út hướng lên, gập 4 ngón còn lại.",
-        "color": "#f43f5e"
+        "color": "#f43f5e",
     },
     "maybe": {
         "id": "maybe",
@@ -126,19 +190,63 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Maybe / Unsure",
         "emoji": "🤔",
         "category": "Phản hồi",
+        "hands": 1,
         "how_to": "Duỗi ngón trỏ và ngón áp út, gập ngón cái, ngón giữa và ngón út.",
-        "color": "#a855f7"
+        "color": "#a855f7",
+    },
+    "finish": {
+        "id": "finish",
+        "label_vi": "Xong rồi / Kết thúc",
+        "label_en": "Finish / Done",
+        "emoji": "🏁",
+        "category": "Phản hồi",
+        "hands": 1,
+        "how_to": "Nắm gọn cả 5 ngón tay thành nắm đấm và xoay cổ tay hướng chúc xuống dưới.",
+        "color": "#22c55e",
+    },
+    "small": {
+        "id": "small",
+        "label_vi": "Một chút / Nhỏ bé",
+        "label_en": "Small / A Little",
+        "emoji": "🤏",
+        "category": "Phản hồi",
+        "hands": 1,
+        "how_to": "Chụm sát đầu ngón cái và đầu ngón trỏ như kẹp vật nhỏ, gập chặt 3 ngón còn lại.",
+        "color": "#38bdf8",
+    },
+    "wait": {
+        "id": "wait",
+        "label_vi": "Đợi một chút",
+        "label_en": "Wait / Hold On",
+        "emoji": "⏳",
+        "category": "Phản hồi",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón trỏ, giữa, áp út và xoay bàn tay nằm ngang hướng sang trái.",
+        "color": "#f59e0b",
+    },
+    "more": {
+        "id": "more",
+        "label_vi": "Thêm nữa",
+        "label_en": "More",
+        "emoji": "➕",
+        "category": "Phản hồi",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón trỏ, giữa, áp út và xoay bàn tay nằm ngang hướng sang phải.",
+        "color": "#10b981",
     },
 
-    # --- 3. Nhóm Giao tiếp Hằng ngày (7) ---
+    # =========================================================================
+    # 3. Nhóm Giao tiếp (10)
+    # =========================================================================
     "point_one": {
         "id": "point_one",
-        "label_vi": "Tôi / Chú ý",
-        "label_en": "Me / Attention",
+        "label_vi": "Tôi / Số 1 / Chú ý",
+        "label_en": "Me / One / Attention",
         "emoji": "☝️",
         "category": "Giao tiếp",
+        "hands": 1,
         "how_to": "Chỉ duỗi thẳng ngón trỏ hướng lên trên, gập 4 ngón còn lại.",
-        "color": "#6366f1"
+        "color": "#6366f1",
     },
     "you": {
         "id": "you",
@@ -146,8 +254,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "You",
         "emoji": "👉",
         "category": "Giao tiếp",
-        "how_to": "Duỗi ngón trỏ hướng ngang về phía trước, gập 4 ngón còn lại.",
-        "color": "#3b82f6"
+        "hands": 1,
+        "how_to": "Duỗi ngón trỏ hướng ngang sang trái về phía người đối diện, gập 4 ngón còn lại.",
+        "color": "#3b82f6",
     },
     "call_me": {
         "id": "call_me",
@@ -155,8 +264,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Call Me",
         "emoji": "🤙",
         "category": "Giao tiếp",
-        "how_to": "Duỗi ngón cái và ngón út ra ngoài, gập 3 ngón giữa vào lòng bàn tay.",
-        "color": "#14b8a6"
+        "hands": 1,
+        "how_to": "Duỗi ngón cái và ngón út hướng lên, gập 3 ngón giữa vào lòng bàn tay.",
+        "color": "#14b8a6",
     },
     "question": {
         "id": "question",
@@ -164,8 +274,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Question / Why",
         "emoji": "❓",
         "category": "Giao tiếp",
-        "how_to": "Gập ngón cái và ngón trỏ, duỗi thẳng 3 ngón giữa, áp út và út.",
-        "color": "#f97316"
+        "hands": 1,
+        "how_to": "Gập ngón cái và ngón trỏ vào trong, duỗi thẳng 3 ngón giữa, áp út và út.",
+        "color": "#f97316",
     },
     "understand": {
         "id": "understand",
@@ -173,8 +284,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Understand",
         "emoji": "💡",
         "category": "Giao tiếp",
-        "how_to": "Nắm 4 ngón tay và duỗi ngón cái hướng ngang (tư thế chữ A).",
-        "color": "#eab308"
+        "hands": 1,
+        "how_to": "Nắm 4 ngón tay thẳng đứng và mở ngón cái hướng ngang (tư thế chữ A).",
+        "color": "#eab308",
     },
     "dont_understand": {
         "id": "dont_understand",
@@ -182,8 +294,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Don't Understand",
         "emoji": "🤷",
         "category": "Giao tiếp",
+        "hands": 1,
         "how_to": "Chỉ duỗi thẳng ngón giữa hướng lên, gập ngón cái, trỏ, áp út và út.",
-        "color": "#64748b"
+        "color": "#64748b",
     },
     "name": {
         "id": "name",
@@ -191,19 +304,53 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Name",
         "emoji": "🏷️",
         "category": "Giao tiếp",
-        "how_to": "Duỗi thẳng ngón trỏ và ngón giữa khép sát vào nhau (ký hiệu chữ U/H).",
-        "color": "#06b6d4"
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón trỏ và ngón giữa khép sát song song vào nhau (ký hiệu chữ U).",
+        "color": "#06b6d4",
+    },
+    "look": {
+        "id": "look",
+        "label_vi": "Nhìn / Xem",
+        "label_en": "Look / See",
+        "emoji": "👀",
+        "category": "Giao tiếp",
+        "hands": 1,
+        "how_to": "Duỗi ngón trỏ và ngón giữa rồi xoay bàn tay nằm ngang hướng sang trái.",
+        "color": "#38bdf8",
+    },
+    "secret": {
+        "id": "secret",
+        "label_vi": "Bí mật / Giữ kín",
+        "label_en": "Secret / Lock",
+        "emoji": "🔒",
+        "category": "Giao tiếp",
+        "hands": 1,
+        "how_to": "Nắm chặt nắm đấm và xoay bàn tay nằm ngang hướng sang phải.",
+        "color": "#8b5cf6",
+    },
+    "telephone": {
+        "id": "telephone",
+        "label_vi": "Điện thoại / Nhắn tin",
+        "label_en": "Phone / Message",
+        "emoji": "📞",
+        "category": "Giao tiếp",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái và ngón út (kiểu gọi điện) rồi xoay bàn tay nằm ngang hướng sang phải.",
+        "color": "#0ea5e9",
     },
 
-    # --- 4. Nhóm Cảm xúc & Tinh thần (5) ---
+    # =========================================================================
+    # 4. Nhóm Cảm xúc (10)
+    # =========================================================================
     "i_love_you": {
         "id": "i_love_you",
         "label_vi": "Tôi yêu bạn",
         "label_en": "I Love You",
         "emoji": "🤟",
         "category": "Cảm xúc",
-        "how_to": "Duỗi thẳng ngón cái, ngón trỏ và ngón út; gập ngón giữa và ngón áp út.",
-        "color": "#ec4899"
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón cái, ngón trỏ và ngón út hướng lên; gập ngón giữa và áp út.",
+        "color": "#ec4899",
     },
     "happy": {
         "id": "happy",
@@ -211,8 +358,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Happy",
         "emoji": "😊",
         "category": "Cảm xúc",
+        "hands": 1,
         "how_to": "Duỗi ngón cái, ngón trỏ, ngón giữa và ngón út; chỉ gập ngón áp út.",
-        "color": "#22c55e"
+        "color": "#22c55e",
     },
     "sad": {
         "id": "sad",
@@ -220,8 +368,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Sad",
         "emoji": "😢",
         "category": "Cảm xúc",
-        "how_to": "Duỗi 4 ngón chính hướng chúc xuống dưới, gập ngón cái.",
-        "color": "#60a5fa"
+        "hands": 1,
+        "how_to": "Duỗi 4 ngón chính hướng chúc xuống dưới, gập ngón cái vào lòng bàn tay.",
+        "color": "#60a5fa",
     },
     "wish_luck": {
         "id": "wish_luck",
@@ -229,37 +378,93 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Good Luck / Hope",
         "emoji": "🤞",
         "category": "Cảm xúc",
+        "hands": 1,
         "how_to": "Duỗi ngón trỏ và ngón giữa bắt chéo sát vào nhau (ký hiệu chữ R).",
-        "color": "#10b981"
+        "color": "#10b981",
     },
     "awesome": {
         "id": "awesome",
-        "label_vi": "Tuyệt vời / Mạnh mẽ",
+        "label_vi": "Tuyệt vời / Xuất sắc",
         "label_en": "Awesome / Rock",
         "emoji": "🤘",
         "category": "Cảm xúc",
-        "how_to": "Duỗi thẳng ngón trỏ và ngón út, gập ngón cái, ngón giữa và ngón áp út.",
-        "color": "#f43f5e"
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón trỏ và ngón út hướng lên, gập ngón cái, giữa và áp út.",
+        "color": "#f43f5e",
+    },
+    "calm_down": {
+        "id": "calm_down",
+        "label_vi": "Bình tĩnh / Thư giãn",
+        "label_en": "Calm Down / Relax",
+        "emoji": "🧘",
+        "category": "Cảm xúc",
+        "hands": 1,
+        "how_to": "Mở xòe rộng cả 5 ngón tay và hướng lòng bàn tay chúc xuống dưới.",
+        "color": "#14b8a6",
+    },
+    "strong": {
+        "id": "strong",
+        "label_vi": "Mạnh mẽ / Cố lên",
+        "label_en": "Strong / Fighting",
+        "emoji": "💪",
+        "category": "Cảm xúc",
+        "hands": 1,
+        "how_to": "Nắm chặt nắm đấm và xoay cổ tay nằm ngang hướng sang trái.",
+        "color": "#f97316",
+    },
+    "shy": {
+        "id": "shy",
+        "label_vi": "Ngại ngùng / Xấu hổ",
+        "label_en": "Shy / Embarrassed",
+        "emoji": "😳",
+        "category": "Cảm xúc",
+        "hands": 1,
+        "how_to": "Co cong nhẹ 4 ngón tay thành hình chữ E, gập ngón cái vào lòng bàn tay.",
+        "color": "#f472b6",
+    },
+    "angry": {
+        "id": "angry",
+        "label_vi": "Giận dữ / Bực bội",
+        "label_en": "Angry / Frustrated",
+        "emoji": "😠",
+        "category": "Cảm xúc",
+        "hands": 1,
+        "how_to": "Mở ngón cái và co cong 4 ngón còn lại xòe rộng như móng vuốt (Claw-5).",
+        "color": "#ef4444",
+    },
+    "freedom": {
+        "id": "freedom",
+        "label_vi": "Tự do / Hào hứng",
+        "label_en": "Freedom / Excited",
+        "emoji": "🕊️",
+        "category": "Cảm xúc",
+        "hands": 1,
+        "how_to": "Giữ dáng tay I Love You (cái, trỏ, út) rồi xoay ngang bàn tay hướng sang trái.",
+        "color": "#38bdf8",
     },
 
-    # --- 5. Nhóm Nhu cầu & Sinh hoạt (6) ---
+    # =========================================================================
+    # 5. Nhóm Sinh hoạt (10)
+    # =========================================================================
     "eat": {
         "id": "eat",
         "label_vi": "Ăn cơm / Đói bụng",
         "label_en": "Eat / Hungry",
         "emoji": "🍚",
         "category": "Sinh hoạt",
-        "how_to": "Chụm 5 đầu ngón tay chạm sát vào nhau tạo hình búp tay.",
-        "color": "#f59e0b"
+        "hands": 1,
+        "how_to": "Chụm cả 5 đầu ngón tay chạm sát vào một điểm tạo hình búp tay.",
+        "color": "#f59e0b",
     },
     "drink": {
         "id": "drink",
         "label_vi": "Uống nước / Khát",
-        "label_en": "Drink / Water",
+        "label_en": "Drink / Thirsty",
         "emoji": "🥤",
         "category": "Sinh hoạt",
-        "how_to": "Uốn cong 4 ngón tay và mở ngón cái tạo thành hình chữ C như cầm cốc.",
-        "color": "#38bdf8"
+        "hands": 1,
+        "how_to": "Khép 4 ngón tay uốn cong hình chữ C và mở ngón cái như đang cầm cốc.",
+        "color": "#38bdf8",
     },
     "money": {
         "id": "money",
@@ -267,8 +472,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Money / Pay",
         "emoji": "💰",
         "category": "Sinh hoạt",
+        "hands": 1,
         "how_to": "Duỗi ngón cái và ngón giữa, gập ngón trỏ, áp út và út.",
-        "color": "#eab308"
+        "color": "#eab308",
     },
     "home": {
         "id": "home",
@@ -276,8 +482,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Home",
         "emoji": "🏠",
         "category": "Sinh hoạt",
+        "hands": 1,
         "how_to": "Duỗi ngón cái, ngón giữa và ngón áp út; gập ngón trỏ và ngón út.",
-        "color": "#8b5cf6"
+        "color": "#8b5cf6",
     },
     "restroom": {
         "id": "restroom",
@@ -285,8 +492,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Restroom / Toilet",
         "emoji": "🚻",
         "category": "Sinh hoạt",
-        "how_to": "Chỉ duỗi thẳng ngón áp út, gập 4 ngón còn lại.",
-        "color": "#06b6d4"
+        "hands": 1,
+        "how_to": "Chỉ duỗi thẳng ngón áp út hướng lên, gập 4 ngón còn lại.",
+        "color": "#06b6d4",
     },
     "sleep": {
         "id": "sleep",
@@ -294,28 +502,73 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Sleep / Rest",
         "emoji": "😴",
         "category": "Sinh hoạt",
+        "hands": 1,
         "how_to": "Duỗi ngón cái, ngón áp út và ngón út; gập ngón trỏ và ngón giữa.",
-        "color": "#6366f1"
+        "color": "#6366f1",
+    },
+    "water": {
+        "id": "water",
+        "label_vi": "Nước lọc / Nước uống",
+        "label_en": "Water",
+        "emoji": "💧",
+        "category": "Sinh hoạt",
+        "hands": 1,
+        "how_to": "Giơ 3 ngón trỏ, giữa, áp út khép sát vào nhau hướng lên, gập ngón cái và út.",
+        "color": "#0ea5e9",
+    },
+    "need": {
+        "id": "need",
+        "label_vi": "Cần / Muốn",
+        "label_en": "Need / Want",
+        "emoji": "🪝",
+        "category": "Sinh hoạt",
+        "hands": 1,
+        "how_to": "Uốn cong ngón trỏ thành hình móc câu (chữ X), gập gọn 4 ngón còn lại.",
+        "color": "#f97316",
+    },
+    "coffee": {
+        "id": "coffee",
+        "label_vi": "Cà phê / Trà",
+        "label_en": "Coffee / Tea",
+        "emoji": "☕",
+        "category": "Sinh hoạt",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái, ngón giữa và ngón út; gập ngón trỏ và ngón áp út.",
+        "color": "#d97706",
+    },
+    "cook": {
+        "id": "cook",
+        "label_vi": "Nấu ăn / Bếp núc",
+        "label_en": "Cook / Kitchen",
+        "emoji": "🍳",
+        "category": "Sinh hoạt",
+        "hands": 1,
+        "how_to": "Duỗi 4 ngón cái, trỏ, giữa và áp út; chỉ gập ngón út xuống.",
+        "color": "#fb923c",
     },
 
-    # --- 6. Nhóm Khẩn cấp & Y tế (4) ---
+    # =========================================================================
+    # 6. Nhóm Khẩn cấp (10)
+    # =========================================================================
     "help": {
         "id": "help",
         "label_vi": "Cần giúp đỡ",
         "label_en": "Help Me",
         "emoji": "🆘",
         "category": "Khẩn cấp",
-        "how_to": "Giơ 3 ngón giữa (trỏ, giữa, áp út) thẳng lên hoặc kết hợp 2 bàn tay.",
-        "color": "#ef4444"
+        "hands": 1,
+        "how_to": "Giơ xòe 3 ngón giữa (trỏ, giữa, áp út) thẳng lên hoặc kết hợp 2 tay (mở + nắm đấm).",
+        "color": "#ef4444",
     },
     "stop": {
         "id": "stop",
         "label_vi": "Dừng lại / Khoan đã",
-        "label_en": "Stop / Wait",
+        "label_en": "Stop / Halt",
         "emoji": "✋",
         "category": "Khẩn cấp",
-        "how_to": "Duỗi thẳng 4 ngón tay hướng lên và gập ngón cái vào trong lòng bàn tay.",
-        "color": "#eab308"
+        "hands": 1,
+        "how_to": "Duỗi thẳng 4 ngón tay khép sát hướng lên và gập ngón cái vào lòng bàn tay.",
+        "color": "#eab308",
     },
     "doctor": {
         "id": "doctor",
@@ -323,8 +576,9 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Doctor / Hospital",
         "emoji": "🏥",
         "category": "Khẩn cấp",
-        "how_to": "Duỗi thẳng ngón giữa và ngón áp út, gập ngón cái, ngón trỏ và ngón út.",
-        "color": "#10b981"
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón giữa và ngón áp út hướng lên, gập cái, trỏ và út.",
+        "color": "#10b981",
     },
     "pain": {
         "id": "pain",
@@ -332,38 +586,511 @@ SIGN_DICTIONARY: Dict[str, Dict[str, Any]] = {
         "label_en": "Pain / Hurt",
         "emoji": "🤕",
         "category": "Khẩn cấp",
+        "hands": 1,
         "how_to": "Duỗi ngón cái và ngón áp út, gập ngón trỏ, ngón giữa và ngón út.",
-        "color": "#f43f5e"
+        "color": "#f43f5e",
+    },
+    "tired": {
+        "id": "tired",
+        "label_vi": "Mệt mỏi / Kiệt sức",
+        "label_en": "Tired / Exhausted",
+        "emoji": "😫",
+        "category": "Khẩn cấp",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón trỏ, giữa, áp út và xoay bàn tay chúc hướng xuống dưới.",
+        "color": "#64748b",
+    },
+    "medicine": {
+        "id": "medicine",
+        "label_vi": "Thuốc / Uống thuốc",
+        "label_en": "Medicine",
+        "emoji": "💊",
+        "category": "Khẩn cấp",
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón áp út và ngón út hướng lên; gập cái, trỏ và giữa.",
+        "color": "#06b6d4",
+    },
+    "fever": {
+        "id": "fever",
+        "label_vi": "Bị sốt / Cảm lạnh",
+        "label_en": "Fever / Sick",
+        "emoji": "🤒",
+        "category": "Khẩn cấp",
+        "hands": 1,
+        "how_to": "Duỗi ngón giữa và ngón út hướng lên; gập cái, trỏ và áp út.",
+        "color": "#f97316",
+    },
+    "danger": {
+        "id": "danger",
+        "label_vi": "Nguy hiểm / Cảnh báo",
+        "label_en": "Danger / Warning",
+        "emoji": "⚠️",
+        "category": "Khẩn cấp",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái, trỏ, áp út và út; chỉ gập ngón giữa xuống.",
+        "color": "#ef4444",
+    },
+    "emergency": {
+        "id": "emergency",
+        "label_vi": "Cấp cứu khẩn cấp",
+        "label_en": "Emergency Stop",
+        "emoji": "🚨",
+        "category": "Khẩn cấp",
+        "hands": 2,
+        "how_to": "Hai tay: Giơ đồng thời cả 2 bàn tay ở tư thế Dừng lại (Stop + Stop).",
+        "color": "#dc2626",
+    },
+    "hospital_help": {
+        "id": "hospital_help",
+        "label_vi": "Gọi xe cấp cứu",
+        "label_en": "Call Ambulance",
+        "emoji": "🚑",
+        "category": "Khẩn cấp",
+        "hands": 2,
+        "how_to": "Hai tay: 1 tay giơ ký hiệu Bác sĩ kết hợp 1 tay giơ ký hiệu Cần giúp đỡ.",
+        "color": "#ef4444",
     },
 
-    # --- 7. Nhóm Số đếm & Ký hiệu Bổ sung (3) ---
+    # =========================================================================
+    # 7. Nhóm Phương hướng (10)
+    # =========================================================================
+    "turn_left": {
+        "id": "turn_left",
+        "label_vi": "Rẽ trái / Bên trái",
+        "label_en": "Turn Left",
+        "emoji": "⬅️",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Gập ngón cái, duỗi 4 ngón chính hướng nằm ngang sang bên trái.",
+        "color": "#3b82f6",
+    },
+    "turn_right": {
+        "id": "turn_right",
+        "label_vi": "Rẽ phải / Bên phải",
+        "label_en": "Turn Right",
+        "emoji": "➡️",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Gập ngón cái, duỗi 4 ngón chính hướng nằm ngang sang bên phải.",
+        "color": "#3b82f6",
+    },
+    "go_forward": {
+        "id": "go_forward",
+        "label_vi": "Tiến lên / Đi thẳng",
+        "label_en": "Go Forward",
+        "emoji": "⬆️",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Tạo dáng chữ L (ngón cái và ngón trỏ) rồi xoay ngang hướng sang trái.",
+        "color": "#10b981",
+    },
+    "go_back": {
+        "id": "go_back",
+        "label_vi": "Quay lại / Phía sau",
+        "label_en": "Go Back",
+        "emoji": "↩️",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Tạo dáng chữ L (ngón cái và ngón trỏ) rồi xoay ngang hướng sang phải.",
+        "color": "#f59e0b",
+    },
+    "here": {
+        "id": "here",
+        "label_vi": "Ở đây / Vị trí này",
+        "label_en": "Here",
+        "emoji": "📌",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái và ngón trỏ (chữ L) rồi hướng bàn tay chúc xuống dưới.",
+        "color": "#ec4899",
+    },
+    "there": {
+        "id": "there",
+        "label_vi": "Đằng kia / Chỗ đó",
+        "label_en": "Over There",
+        "emoji": "📍",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Chỉ duỗi ngón trỏ hướng ngang sang bên phải, gập 4 ngón còn lại.",
+        "color": "#6366f1",
+    },
+    "down": {
+        "id": "down",
+        "label_vi": "Đi xuống / Ở dưới",
+        "label_en": "Down / Below",
+        "emoji": "⬇️",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Chỉ duỗi ngón trỏ chỉ thẳng xuống dưới, gập 4 ngón còn lại.",
+        "color": "#0ea5e9",
+    },
+    "walk": {
+        "id": "walk",
+        "label_vi": "Đi bộ / Bước đi",
+        "label_en": "Walk",
+        "emoji": "🚶",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Giơ 2 ngón trỏ và giữa tách hình chữ V nhưng hướng chúc xuống dưới như đôi chân.",
+        "color": "#22c55e",
+    },
+    "stand_up": {
+        "id": "stand_up",
+        "label_vi": "Đứng lên",
+        "label_en": "Stand Up",
+        "emoji": "🧍",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Khép sát 2 ngón trỏ và giữa song song rồi hướng thẳng xuống dưới.",
+        "color": "#8b5cf6",
+    },
+    "sit_down": {
+        "id": "sit_down",
+        "label_vi": "Ngồi xuống",
+        "label_en": "Sit Down",
+        "emoji": "🪑",
+        "category": "Phương hướng",
+        "hands": 1,
+        "how_to": "Duỗi cả 5 ngón tay khép sát 4 ngón chính và hướng lòng bàn tay chúc xuống dưới.",
+        "color": "#14b8a6",
+    },
+
+    # =========================================================================
+    # 8. Nhóm Xã hội (Gia đình, Bạn bè & Cộng đồng — 10)
+    # =========================================================================
+    "family": {
+        "id": "family",
+        "label_vi": "Gia đình",
+        "label_en": "Family",
+        "emoji": "👨‍👩‍👧‍👦",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng tạo ký hiệu OK (OK + OK, chuẩn ASL Family).",
+        "color": "#ec4899",
+    },
+    "friends": {
+        "id": "friends",
+        "label_vi": "Bạn bè",
+        "label_en": "Friends",
+        "emoji": "🫂",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng chỉ ngón trỏ lên trên cạnh nhau (Tôi + Tôi).",
+        "color": "#3b82f6",
+    },
+    "love_forever": {
+        "id": "love_forever",
+        "label_vi": "Yêu thương / Gắn kết",
+        "label_en": "Deep Love",
+        "emoji": "❤️",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Giơ đồng thời ký hiệu Tôi yêu bạn bằng cả hai bàn tay.",
+        "color": "#f43f5e",
+    },
+    "promise": {
+        "id": "promise",
+        "label_vi": "Hứa / Cam kết",
+        "label_en": "Promise",
+        "emoji": "🤝",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng giơ ngón út như móc ngoéo cam kết.",
+        "color": "#a855f7",
+    },
+    "agree_together": {
+        "id": "agree_together",
+        "label_vi": "Đồng thuận / Hợp tác",
+        "label_en": "Agree / Cooperate",
+        "emoji": "👍",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng giơ ngón cái hướng lên đồng ý (Tốt + Tốt).",
+        "color": "#22c55e",
+    },
+    "strongly_disagree": {
+        "id": "strongly_disagree",
+        "label_vi": "Phản đối mạnh",
+        "label_en": "Strongly Disagree",
+        "emoji": "🙅",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng chúc ngón cái xuống dưới phản đối.",
+        "color": "#ef4444",
+    },
+    "teamwork": {
+        "id": "teamwork",
+        "label_vi": "Tập thể / Đồng đội",
+        "label_en": "Team / Group",
+        "emoji": "👥",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng giơ 3 ngón giữa (Cần giúp đỡ + Cần giúp đỡ).",
+        "color": "#0ea5e9",
+    },
+    "party": {
+        "id": "party",
+        "label_vi": "Liên hoan / Chúc mừng",
+        "label_en": "Cheers / Party",
+        "emoji": "🍻",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay tạo hình chữ C như đang cụng ly (Uống nước + Uống nước).",
+        "color": "#f59e0b",
+    },
+    "feast": {
+        "id": "feast",
+        "label_vi": "Bữa tiệc / Ăn chung",
+        "label_en": "Meal Together",
+        "emoji": "🍽️",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng chụm 5 đầu ngón (Ăn cơm + Ăn cơm).",
+        "color": "#fb923c",
+    },
+    "contact_us": {
+        "id": "contact_us",
+        "label_vi": "Liên lạc / Kết nối",
+        "label_en": "Keep in Touch",
+        "emoji": "📲",
+        "category": "Xã hội",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng giơ ký hiệu Gọi cho tôi (Call Me + Call Me).",
+        "color": "#14b8a6",
+    },
+
+    # =========================================================================
+    # 9. Nhóm Hoạt động (Học tập, Công việc & Giải trí — 10)
+    # =========================================================================
+    "read": {
+        "id": "read",
+        "label_vi": "Đọc sách / Nghiên cứu",
+        "label_en": "Read / Research",
+        "emoji": "📖",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón cái, trỏ, giữa rồi hướng bàn tay chúc xuống dưới như đang dò chữ.",
+        "color": "#3b82f6",
+    },
+    "write": {
+        "id": "write",
+        "label_vi": "Viết / Ghi chép",
+        "label_en": "Write / Note",
+        "emoji": "✍️",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái, ngón trỏ và ngón áp út; gập ngón giữa và ngón út.",
+        "color": "#6366f1",
+    },
+    "music": {
+        "id": "music",
+        "label_vi": "Âm nhạc / Ca hát",
+        "label_en": "Music / Sing",
+        "emoji": "🎵",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi ngón trỏ và ngón út (kiểu Rock) rồi xoay ngang bàn tay hướng sang trái.",
+        "color": "#ec4899",
+    },
+    "play": {
+        "id": "play",
+        "label_vi": "Chơi / Giải trí",
+        "label_en": "Play / Game",
+        "emoji": "🎮",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái và ngón út rồi xoay ngang bàn tay hướng sang trái.",
+        "color": "#8b5cf6",
+    },
+    "airplane": {
+        "id": "airplane",
+        "label_vi": "Máy bay / Du lịch",
+        "label_en": "Airplane / Travel",
+        "emoji": "✈️",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón cái, trỏ, giữa rồi xoay ngang bàn tay hướng sang phải.",
+        "color": "#0ea5e9",
+    },
+    "vehicle": {
+        "id": "vehicle",
+        "label_vi": "Xe cộ / Di chuyển",
+        "label_en": "Vehicle / Ride",
+        "emoji": "🚗",
+        "category": "Hoạt động",
+        "hands": 1,
+        "how_to": "Duỗi 3 ngón cái, trỏ, giữa rồi xoay ngang bàn tay hướng sang trái.",
+        "color": "#14b8a6",
+    },
+    "work": {
+        "id": "work",
+        "label_vi": "Làm việc / Công việc",
+        "label_en": "Work / Job",
+        "emoji": "💼",
+        "category": "Hoạt động",
+        "hands": 2,
+        "how_to": "Hai tay: Đặt đồng thời 2 nắm đấm thẳng đứng cạnh nhau (Xin lỗi + Xin lỗi).",
+        "color": "#f59e0b",
+    },
+    "study": {
+        "id": "study",
+        "label_vi": "Học tập / Trường học",
+        "label_en": "Study / School",
+        "emoji": "🎓",
+        "category": "Hoạt động",
+        "hands": 2,
+        "how_to": "Hai tay: Mở ngang cả 2 bàn tay như đang mở trang sách (Làm ơn + Làm ơn).",
+        "color": "#2563eb",
+    },
+    "take_photo": {
+        "id": "take_photo",
+        "label_vi": "Chụp ảnh",
+        "label_en": "Take Photo",
+        "emoji": "📷",
+        "category": "Hoạt động",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay tạo chữ L đối xứng như khung máy ảnh (Đúng + Đúng).",
+        "color": "#10b981",
+    },
+    "shopping": {
+        "id": "shopping",
+        "label_vi": "Mua sắm",
+        "label_en": "Shopping",
+        "emoji": "🛍️",
+        "category": "Hoạt động",
+        "hands": 2,
+        "how_to": "Hai tay: Cả 2 bàn tay cùng thực hiện ký hiệu Tiền (Tiền + Tiền).",
+        "color": "#eab308",
+    },
+
+    # =========================================================================
+    # 10. Nhóm Số & Thời gian (10)
+    # =========================================================================
+    "number_zero": {
+        "id": "number_zero",
+        "label_vi": "Số 0 / Không có",
+        "label_en": "Number Zero",
+        "emoji": "0️⃣",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Uốn cong song song 4 ngón tay chạm đầu ngón cái tạo vòng tròn chữ O.",
+        "color": "#64748b",
+    },
     "number_three": {
         "id": "number_three",
-        "label_vi": "Số 3 / Ba người",
+        "label_vi": "Số 3 / Ba",
         "label_en": "Number Three",
         "emoji": "3️⃣",
-        "category": "Số đếm",
-        "how_to": "Duỗi thẳng ngón cái, ngón trỏ và ngón giữa; gập ngón áp út và ngón út.",
-        "color": "#3b82f6"
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón cái, ngón trỏ và ngón giữa hướng lên; gập áp út và út.",
+        "color": "#3b82f6",
+    },
+    "number_four": {
+        "id": "number_four",
+        "label_vi": "Số 4 / Bốn",
+        "label_en": "Number Four",
+        "emoji": "4️⃣",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Giơ xòe rộng 4 ngón tay chính tách nhau hướng lên, gập ngón cái vào trong.",
+        "color": "#0ea5e9",
     },
     "number_six": {
         "id": "number_six",
         "label_vi": "Số 6 / Sáu",
         "label_en": "Number Six",
         "emoji": "6️⃣",
-        "category": "Số đếm",
+        "category": "Số & Thời gian",
+        "hands": 1,
         "how_to": "Chạm đầu ngón cái vào đầu ngón út, duỗi thẳng 3 ngón trỏ, giữa, áp út.",
-        "color": "#8b5cf6"
+        "color": "#8b5cf6",
     },
     "number_seven": {
         "id": "number_seven",
         "label_vi": "Số 7 / Bảy",
         "label_en": "Number Seven",
         "emoji": "7️⃣",
-        "category": "Số đếm",
+        "category": "Số & Thời gian",
+        "hands": 1,
         "how_to": "Duỗi thẳng ngón trỏ, ngón giữa và ngón út; gập ngón áp út chạm ngón cái.",
-        "color": "#14b8a6"
-    }
+        "color": "#14b8a6",
+    },
+    "number_eight": {
+        "id": "number_eight",
+        "label_vi": "Số 8 / Tám",
+        "label_en": "Number Eight",
+        "emoji": "8️⃣",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Duỗi thẳng ngón trỏ, ngón áp út và ngón út; gập ngón giữa chạm ngón cái.",
+        "color": "#10b981",
+    },
+    "number_nine": {
+        "id": "number_nine",
+        "label_vi": "Số 9 / Chín",
+        "label_en": "Number Nine",
+        "emoji": "9️⃣",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Duỗi ngón cái, ngón giữa, ngón áp út và ngón út; chỉ gập ngón trỏ xuống.",
+        "color": "#6366f1",
+    },
+    "number_ten": {
+        "id": "number_ten",
+        "label_vi": "Số 10 / Mười",
+        "label_en": "Number Ten",
+        "emoji": "🔟",
+        "category": "Số & Thời gian",
+        "hands": 2,
+        "how_to": "Hai tay: Giơ xòe cả 2 bàn tay mở rộng 10 ngón hướng lên (Xin chào + Xin chào).",
+        "color": "#22c55e",
+    },
+    "before": {
+        "id": "before",
+        "label_vi": "Hôm qua / Trước đây",
+        "label_en": "Yesterday / Before",
+        "emoji": "⏪",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Nắm 4 ngón tay, mở ngón cái và xoay bàn tay nằm ngang hướng sang trái.",
+        "color": "#f59e0b",
+    },
+    "next_time": {
+        "id": "next_time",
+        "label_vi": "Ngày mai / Tiếp theo",
+        "label_en": "Tomorrow / Next",
+        "emoji": "⏩",
+        "category": "Số & Thời gian",
+        "hands": 1,
+        "how_to": "Nắm 4 ngón tay, mở ngón cái và xoay bàn tay nằm ngang hướng sang phải.",
+        "color": "#06b6d4",
+    },
+}
+
+# Two-hand combinations: sorted pair of single-hand sign IDs -> (combined_sign_id, confidence)
+TWO_HAND_COMBINATIONS: Dict[Tuple[str, str], Tuple[str, float]] = {
+    tuple(sorted(("thank_you", "thank_you"))): ("congratulations", 0.97),
+    tuple(sorted(("hello", "peace"))): ("nice_to_meet", 0.96),
+    tuple(sorted(("peace", "peace"))): ("see_you_again", 0.96),
+    tuple(sorted(("please", "thank_you"))): ("excuse_me", 0.95),
+    tuple(sorted(("stop", "stop"))): ("emergency", 0.98),
+    tuple(sorted(("doctor", "help"))): ("hospital_help", 0.97),
+    tuple(sorted(("ok", "ok"))): ("family", 0.97),
+    tuple(sorted(("point_one", "point_one"))): ("friends", 0.96),
+    tuple(sorted(("i_love_you", "i_love_you"))): ("love_forever", 0.98),
+    tuple(sorted(("wrong", "wrong"))): ("promise", 0.95),
+    tuple(sorted(("yes_good", "yes_good"))): ("agree_together", 0.97),
+    tuple(sorted(("no_bad", "no_bad"))): ("strongly_disagree", 0.96),
+    tuple(sorted(("help", "help"))): ("teamwork", 0.96),
+    tuple(sorted(("drink", "drink"))): ("party", 0.96),
+    tuple(sorted(("eat", "eat"))): ("feast", 0.96),
+    tuple(sorted(("call_me", "call_me"))): ("contact_us", 0.96),
+    tuple(sorted(("sorry", "sorry"))): ("work", 0.96),
+    tuple(sorted(("please", "please"))): ("study", 0.96),
+    tuple(sorted(("correct", "correct"))): ("take_photo", 0.97),
+    tuple(sorted(("money", "money"))): ("shopping", 0.96),
+    tuple(sorted(("hello", "hello"))): ("number_ten", 0.98),
 }
 
 
@@ -465,8 +1192,9 @@ class SignLanguageDetector:
                         "category": r[4],
                         "how_to": r[5],
                         "color": r[6],
+                        "hands": 1,
                         "feature_vector": json.loads(r[7]),
-                        "is_custom": True
+                        "is_custom": True,
                     })
                 return result
         except Exception as e:
@@ -480,7 +1208,7 @@ class SignLanguageDetector:
         label_en: str,
         emoji: str,
         how_to: str,
-        landmarks: List[Dict[str, float]]
+        landmarks: List[Dict[str, float]],
     ) -> Dict[str, Any]:
         features = normalize_landmarks(landmarks)
         with sqlite3.connect(DB_FILE) as conn:
@@ -505,7 +1233,8 @@ class SignLanguageDetector:
             "category": "Tùy chỉnh",
             "how_to": how_to or "Ký hiệu tùy chỉnh",
             "color": "#a855f7",
-            "is_custom": True
+            "hands": 1,
+            "is_custom": True,
         }
 
     def delete_custom_sign(self, sign_id: str) -> bool:
@@ -578,7 +1307,7 @@ class SignLanguageDetector:
     def classify_single_hand(
         self, lm: List[Dict[str, float]], finger_info: Dict[str, Any]
     ) -> Tuple[Optional[str], float]:
-        """Classify a single hand's 21 landmarks into one of 36 built-in signs or custom signs."""
+        """Classify a single hand's 21 landmarks into one of 79 single-hand signs or custom signs."""
         # 1. Check custom user-trained signs first
         if self.custom_signs:
             feat = normalize_landmarks(lm)
@@ -603,74 +1332,141 @@ class SignLanguageDetector:
         pw = finger_info["palm_width"]
         pip_angles = finger_info["pip_angles"]
 
-        # Hand orientation checks
+        # 4-way hand orientation
         dx_palm = lm[9]["x"] - lm[0]["x"]
         dy_palm = lm[9]["y"] - lm[0]["y"]
-        hand_sideways = abs(dx_palm) > abs(dy_palm) * 1.15
-        hand_down = dy_palm > 0.08 * pw
+        if abs(dx_palm) > abs(dy_palm) * 1.15:
+            orientation = "side_left" if dx_palm < 0 else "side_right"
+        elif dy_palm > 0.08 * pw:
+            orientation = "down"
+        else:
+            orientation = "up"
 
-        # Pinch distances normalized by palm width
+        # Normalized pinch distances & finger spreads
         pinch_index = _dist2d(lm[4], lm[8]) / pw
+        pinch_middle = _dist2d(lm[4], lm[12]) / pw
+        pinch_ring = _dist2d(lm[4], lm[16]) / pw
         pinch_pinky = _dist2d(lm[4], lm[20]) / pw
+        spread_4 = (
+            _dist2d(lm[8], lm[12])
+            + _dist2d(lm[12], lm[16])
+            + _dist2d(lm[16], lm[20])
+        ) / pw
+        spread_3 = (_dist2d(lm[8], lm[12]) + _dist2d(lm[12], lm[16])) / pw
 
-        # Special Check A: OK sign (#8) -> Thumb & Index pinched, Middle + Ring + Pinky extended
-        if pinch_index < 0.40 and middle and ring and pinky and (not index):
+        # Special Check A: OK sign -> Thumb & Index pinched, Middle + Ring + Pinky extended
+        if pinch_index < 0.40 and middle and ring and pinky and (not index) and pip_angles[0] > 45.0:
             return "ok", 0.98
 
-        # Special Check B: Number Six (#35) -> Thumb & Pinky pinched, Index + Middle + Ring extended
+        # Special Check B: Number Six -> Thumb & Pinky pinched, Index + Middle + Ring extended
         if pinch_pinky < 0.40 and index and middle and ring and (not pinky):
             return "number_six", 0.95
 
-        # Special Check C: Eat / Bunched O-hand (#24) -> All 4 fingertips bunched close to thumb tip
-        if (
-            (not thumb)
-            and (not index)
-            and (not middle)
-            and (not ring)
-            and (not pinky)
-            and _dist2d(lm[4], lm[8]) / pw < 0.38
-            and _dist2d(lm[8], lm[12]) / pw < 0.35
-            and _dist2d(lm[12], lm[16]) / pw < 0.35
-        ):
-            return "eat", 0.94
+        # Special Check C: Number Seven pinch -> Thumb & Ring pinched, Index + Middle + Pinky extended
+        if pinch_ring < 0.40 and index and middle and pinky and (not ring):
+            return "number_seven", 0.95
 
-        # Special Check D: Drink / C-cup hand (#25) -> 4 fingers half-curved (angles 92..126) & thumb open
+        # Special Check D: Number Eight pinch -> Thumb & Middle pinched, Index + Ring + Pinky extended
+        if pinch_middle < 0.40 and index and ring and pinky and (not middle):
+            return "number_eight", 0.95
+
+        # Special Check E: All 5 fingers non-extended special shapes (Eat / Zero / Small / Need / Shy)
+        if not (thumb or index or middle or ring or pinky):
+            # E1: Eat (O-bunched — all 5 fingertips bunched closely to a single point)
+            if (
+                pinch_index < 0.38
+                and _dist2d(lm[8], lm[12]) / pw < 0.35
+                and _dist2d(lm[12], lm[16]) / pw < 0.35
+                and pinch_ring < 0.42
+            ):
+                return "eat", 0.94
+
+            # E2: Number Zero (parallel curved O-ring touching thumb & index tip)
+            if (
+                pinch_index < 0.36
+                and all(82.0 <= ang <= 128.0 for ang in pip_angles)
+                and pinch_ring >= 0.42
+            ):
+                return "number_zero", 0.94
+
+            # E3: Small / A Little (tiny thumb-index pinch, other 3 curled tightly)
+            if (
+                pinch_index < 0.36
+                and 72.0 <= pip_angles[0] <= 128.0
+                and all(ang < 70.0 for ang in pip_angles[1:])
+            ):
+                return "small", 0.93
+
+            # E4: Need / Want (hooked index X-shape, other 3 curled tightly, thumb not pinched)
+            if (
+                pinch_index >= 0.38
+                and 75.0 <= pip_angles[0] <= 128.0
+                and all(ang < 70.0 for ang in pip_angles[1:])
+            ):
+                return "need", 0.93
+
+            # E5: Shy / E-shape (all 4 main fingers half-curved, thumb tucked away)
+            if pinch_index >= 0.38 and all(82.0 <= ang <= 128.0 for ang in pip_angles):
+                return "shy", 0.92
+
+        # Special Check F: Thumb open + 4 fingers half-curved -> Drink (C-cup) vs Angry (Claw-5)
         if (
             thumb
-            and (not index)
-            and (not middle)
-            and (not ring)
-            and (not pinky)
-            and all(90.0 <= ang <= 126.0 for ang in pip_angles)
+            and not (index or middle or ring or pinky)
+            and all(88.0 <= ang <= 126.0 for ang in pip_angles)
         ):
+            if spread_4 >= 1.25:
+                return "angry", 0.93
             return "drink", 0.93
 
-        # Case 1: All 4 main fingers extended (Index, Middle, Ring, Pinky)
+        # Case 1: All 4 main fingers extended (T, 1, 1, 1, 1)
         if index and middle and ring and pinky:
-            spread = (
-                _dist2d(lm[8], lm[12])
-                + _dist2d(lm[12], lm[16])
-                + _dist2d(lm[16], lm[20])
-            ) / pw
-
             if not thumb:
-                if hand_down:
+                if orientation == "down":
                     return "sad", 0.92
-                return "stop", 0.93
+                if orientation == "side_left":
+                    return "turn_left", 0.93
+                if orientation == "side_right":
+                    return "turn_right", 0.93
+                if spread_4 >= 0.98:
+                    return "number_four", 0.95
+                return "stop", 0.94
 
-            if hand_sideways:
+            if orientation == "side_left":
                 return "please", 0.94
-            if spread >= 0.98:
+            if orientation == "side_right":
+                return "welcome", 0.94
+            if orientation == "down":
+                if spread_4 >= 0.98:
+                    return "calm_down", 0.93
+                return "sit_down", 0.93
+            if spread_4 >= 0.98:
                 return "hello", 0.98
             return "thank_you", 0.94
 
         # Case 2: Index + Middle extended, Ring + Pinky curled (T, 1, 1, 0, 0)
         if index and middle and (not ring) and (not pinky):
             if thumb:
+                if orientation == "side_left":
+                    return "vehicle", 0.93
+                if orientation == "side_right":
+                    return "airplane", 0.93
+                if orientation == "down":
+                    return "read", 0.93
                 return "number_three", 0.95
+
             dist_im = _dist2d(lm[8], lm[12]) / pw
-            # Crossed index & middle (R / Wish luck)
-            if lm[8]["x"] > lm[12]["x"] + 0.01 * pw:
+            if orientation == "side_left":
+                return "look", 0.93
+            if orientation == "down":
+                if dist_im < 0.30:
+                    return "stand_up", 0.93
+                return "walk", 0.93
+
+            # Crossed index & middle (R / Wish luck) - works for both Left & Right hands
+            knuckle_dx = lm[5]["x"] - lm[9]["x"]
+            tip_dx = lm[8]["x"] - lm[12]["x"]
+            if tip_dx * knuckle_dx < 0 and abs(tip_dx) > 0.01 * pw:
                 return "wish_luck", 0.93
             # Tight parallel index & middle (U / Name)
             if dist_im < 0.30:
@@ -681,11 +1477,22 @@ class SignLanguageDetector:
         # Case 3: Only Index extended (T, 1, 0, 0, 0)
         if index and (not middle) and (not ring) and (not pinky):
             if thumb:
+                if orientation == "side_left":
+                    return "go_forward", 0.93
+                if orientation == "side_right":
+                    return "go_back", 0.93
+                if orientation == "down":
+                    return "here", 0.93
                 return "correct", 0.95
-            dx_idx = abs(lm[8]["x"] - lm[5]["x"])
-            dy_idx = abs(lm[8]["y"] - lm[5]["y"])
-            if hand_sideways or dx_idx > dy_idx * 1.15:
+
+            dx_idx = lm[8]["x"] - lm[5]["x"]
+            dy_idx = lm[8]["y"] - lm[5]["y"]
+            if orientation == "side_left" or (abs(dx_idx) > abs(dy_idx) * 1.15 and dx_idx < 0):
                 return "you", 0.93
+            if orientation == "side_right" or (abs(dx_idx) > abs(dy_idx) * 1.15 and dx_idx > 0):
+                return "there", 0.93
+            if orientation == "down" or dy_idx > 0.35 * pw:
+                return "down", 0.93
             return "point_one", 0.94
 
         # Case 4: All 4 main fingers curled (T, 0, 0, 0, 0)
@@ -695,25 +1502,68 @@ class SignLanguageDetector:
             thumb_reach = _dist2d(lm[4], lm[9]) / pw
 
             if thumb or thumb_reach > 0.65:
+                if orientation == "up":
+                    if dy_mcp < -0.75 * pw and dy_wrist < -0.20 * pw:
+                        return "yes_good", 0.96
+                    if dy_mcp > 0.25 * pw and dy_wrist > 0.15 * pw:
+                        return "no_bad", 0.95
+                    return "understand", 0.92
+                if orientation == "side_left":
+                    return "before", 0.92
+                if orientation == "side_right":
+                    return "next_time", 0.92
                 if dy_mcp < -0.75 * pw and dy_wrist < -0.20 * pw:
-                    return "yes_good", 0.96
+                    return "yes_good", 0.95
                 if dy_mcp > 0.25 * pw and dy_wrist > 0.15 * pw:
-                    return "no_bad", 0.95
+                    return "no_bad", 0.94
                 return "understand", 0.92
+
+            if orientation == "side_left":
+                return "strong", 0.92
+            if orientation == "side_right":
+                return "secret", 0.92
+            if orientation == "down":
+                return "finish", 0.92
             return "sorry", 0.91
 
-        # Case 5: Remaining 1-to-1 Finger Bitmasks (T, I, M, R, P)
+        # Case 5: Index + Middle + Ring extended (0, 1, 1, 1, 0)
+        if (not thumb) and index and middle and ring and (not pinky):
+            if orientation == "side_left":
+                return "wait", 0.93
+            if orientation == "side_right":
+                return "more", 0.93
+            if orientation == "down":
+                return "tired", 0.92
+            if spread_3 < 0.72:
+                return "water", 0.93
+            return "help", 0.94
+
+        # Case 6: Orientation-aware two/three-finger combinations
+        if thumb and (not index) and (not middle) and (not ring) and pinky:
+            if orientation == "side_left":
+                return "play", 0.93
+            if orientation == "side_right":
+                return "telephone", 0.93
+            return "call_me", 0.95
+
+        if thumb and index and (not middle) and (not ring) and pinky:
+            if orientation == "side_left":
+                return "freedom", 0.93
+            return "i_love_you", 0.97
+
+        if (not thumb) and index and (not middle) and (not ring) and pinky:
+            if orientation == "side_left":
+                return "music", 0.93
+            return "awesome", 0.95
+
+        # Case 7: Remaining 1-to-1 Finger Bitmasks (T, I, M, R, P)
         state_tuple = (thumb, index, middle, ring, pinky)
         bitmask_map: Dict[Tuple[bool, bool, bool, bool, bool], Tuple[str, float]] = {
-            (True, True, False, False, True): ("i_love_you", 0.97),
-            (True, False, False, False, True): ("call_me", 0.95),
-            (False, True, True, True, False): ("help", 0.93),
             (False, False, False, False, True): ("wrong", 0.93),
             (False, True, False, True, False): ("maybe", 0.91),
             (False, False, True, True, True): ("question", 0.92),
             (False, False, True, False, False): ("dont_understand", 0.92),
             (True, True, True, False, True): ("happy", 0.94),
-            (False, True, False, False, True): ("awesome", 0.95),
             (True, False, True, False, False): ("money", 0.92),
             (True, False, True, True, False): ("home", 0.92),
             (False, False, False, True, False): ("restroom", 0.91),
@@ -721,12 +1571,58 @@ class SignLanguageDetector:
             (False, False, True, True, False): ("doctor", 0.92),
             (True, False, False, True, False): ("pain", 0.91),
             (False, True, True, False, True): ("number_seven", 0.94),
+            (False, True, False, True, True): ("number_eight", 0.94),
+            (True, False, True, True, True): ("number_nine", 0.93),
+            (False, False, False, True, True): ("medicine", 0.92),
+            (False, False, True, False, True): ("fever", 0.91),
+            (True, False, True, False, True): ("coffee", 0.92),
+            (True, True, False, True, False): ("write", 0.92),
+            (True, True, False, True, True): ("danger", 0.93),
+            (True, True, True, True, False): ("cook", 0.93),
         }
 
         if state_tuple in bitmask_map:
             return bitmask_map[state_tuple]
 
         return None, 0.0
+
+    def _resolve_final_sign(
+        self, single_hand_predictions: List[Tuple[str, float]]
+    ) -> Tuple[Optional[str], float]:
+        """Resolve single-hand or two-hand combined sign prediction."""
+        if len(single_hand_predictions) == 2:
+            s1, _ = single_hand_predictions[0]
+            s2, _ = single_hand_predictions[1]
+            sorted_pair = tuple(sorted((s1, s2)))
+            if sorted_pair in TWO_HAND_COMBINATIONS:
+                return TWO_HAND_COMBINATIONS[sorted_pair]
+            pair_set = {s1, s2}
+            if pair_set.intersection({"hello", "thank_you", "stop"}) and pair_set.intersection({"sorry", "yes_good"}):
+                return "help", 0.97
+
+        if single_hand_predictions:
+            best = max(single_hand_predictions, key=lambda x: x[1])
+            return best[0], best[1]
+
+        return None, 0.0
+
+    def _lookup_sign_meta(
+        self, sign_id: Optional[str], confidence: float
+    ) -> Optional[Dict[str, Any]]:
+        if not sign_id:
+            return None
+        if sign_id in SIGN_DICTIONARY:
+            return {
+                **SIGN_DICTIONARY[sign_id],
+                "confidence": confidence,
+                "is_custom": False,
+            }
+        for csign in self.custom_signs:
+            if csign["id"] == sign_id:
+                meta = {k: v for k, v in csign.items() if k != "feature_vector"}
+                meta["confidence"] = confidence
+                return meta
+        return None
 
     def process_image_bytes(self, image_bytes: bytes) -> Dict[str, Any]:
         t0 = time.perf_counter()
@@ -784,38 +1680,8 @@ class SignLanguageDetector:
                     "confidence": conf,
                 })
 
-        final_sign_id: Optional[str] = None
-        final_confidence: float = 0.0
-
-        if len(single_hand_predictions) == 2:
-            s1, _ = single_hand_predictions[0]
-            s2, _ = single_hand_predictions[1]
-            pair = {s1, s2}
-            if pair.intersection({"hello", "thank_you", "stop"}) and pair.intersection({"sorry", "yes_good"}):
-                final_sign_id = "help"
-                final_confidence = 0.97
-
-        if final_sign_id is None and single_hand_predictions:
-            single_hand_predictions.sort(key=lambda x: x[1], reverse=True)
-            final_sign_id, final_confidence = single_hand_predictions[0]
-
-        detected_sign_meta = None
-        if final_sign_id:
-            if final_sign_id in SIGN_DICTIONARY:
-                detected_sign_meta = {
-                    **SIGN_DICTIONARY[final_sign_id],
-                    "confidence": final_confidence,
-                    "is_custom": False,
-                }
-            else:
-                for csign in self.custom_signs:
-                    if csign["id"] == final_sign_id:
-                        detected_sign_meta = {
-                            k: v for k, v in csign.items() if k != "feature_vector"
-                        }
-                        detected_sign_meta["confidence"] = final_confidence
-                        break
-
+        final_sign_id, final_confidence = self._resolve_final_sign(single_hand_predictions)
+        detected_sign_meta = self._lookup_sign_meta(final_sign_id, final_confidence)
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
         return {
@@ -858,38 +1724,8 @@ class SignLanguageDetector:
                 "confidence": conf,
             })
 
-        final_sign_id: Optional[str] = None
-        final_confidence: float = 0.0
-
-        if len(single_hand_predictions) == 2:
-            s1, _ = single_hand_predictions[0]
-            s2, _ = single_hand_predictions[1]
-            pair = {s1, s2}
-            if pair.intersection({"hello", "thank_you", "stop"}) and pair.intersection({"sorry", "yes_good"}):
-                final_sign_id = "help"
-                final_confidence = 0.97
-
-        if final_sign_id is None and single_hand_predictions:
-            single_hand_predictions.sort(key=lambda x: x[1], reverse=True)
-            final_sign_id, final_confidence = single_hand_predictions[0]
-
-        detected_sign_meta = None
-        if final_sign_id:
-            if final_sign_id in SIGN_DICTIONARY:
-                detected_sign_meta = {
-                    **SIGN_DICTIONARY[final_sign_id],
-                    "confidence": final_confidence,
-                    "is_custom": False,
-                }
-            else:
-                for csign in self.custom_signs:
-                    if csign["id"] == final_sign_id:
-                        detected_sign_meta = {
-                            k: v for k, v in csign.items() if k != "feature_vector"
-                        }
-                        detected_sign_meta["confidence"] = final_confidence
-                        break
-
+        final_sign_id, final_confidence = self._resolve_final_sign(single_hand_predictions)
+        detected_sign_meta = self._lookup_sign_meta(final_sign_id, final_confidence)
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
         return {

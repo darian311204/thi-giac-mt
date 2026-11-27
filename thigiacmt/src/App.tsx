@@ -32,6 +32,7 @@ export interface SignMetadata {
   category: string
   how_to: string
   color: string
+  hands?: number
   confidence?: number
   is_custom?: boolean
 }
@@ -72,6 +73,8 @@ function App() {
   const [backendOnline, setBackendOnline] = useState<boolean>(false)
   const [signs, setSigns] = useState<SignMetadata[]>([])
   const [selectedCategory, setSelectedCategory] = useState<string>('Tất cả')
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [handsFilter, setHandsFilter] = useState<'all' | '1' | '2'>('all')
 
   // Input source state: Camera or Uploaded Image/Video
   const [cameraActive, setCameraActive] = useState<boolean>(false)
@@ -726,11 +729,23 @@ function App() {
     }
   }
 
+  const builtinSigns = signs.filter((s) => !s.is_custom)
+  const builtinCount = builtinSigns.length || 100
+  const categoryCount = new Set(builtinSigns.map((s) => s.category)).size || 10
   const categories = ['Tất cả', ...Array.from(new Set(signs.map((s) => s.category)))]
-  const filteredSigns =
-    selectedCategory === 'Tất cả'
-      ? signs
-      : signs.filter((s) => s.category === selectedCategory)
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+  const filteredSigns = signs.filter((s) => {
+    const matchCategory = selectedCategory === 'Tất cả' || s.category === selectedCategory
+    const handNum = s.hands === 2 ? '2' : '1'
+    const matchHands = handsFilter === 'all' || handNum === handsFilter
+    const matchQuery =
+      !normalizedQuery ||
+      s.label_vi.toLowerCase().includes(normalizedQuery) ||
+      s.label_en.toLowerCase().includes(normalizedQuery) ||
+      s.how_to.toLowerCase().includes(normalizedQuery) ||
+      s.id.toLowerCase().includes(normalizedQuery)
+    return matchCategory && matchHands && matchQuery
+  })
 
   const fullSentenceVi = sentence.map((s) => s.label_vi).join(' • ')
   const fullSentenceEn = sentence.map((s) => s.label_en).join(' ')
@@ -757,7 +772,7 @@ function App() {
           <div className="brand-icon">🤟</div>
           <div className="brand-title">
             <h1>SignVision AI</h1>
-            <p>Nhận diện 36 Ngôn ngữ Ký hiệu qua Camera & MediaPipe 21 3D Landmarks</p>
+            <p>Nhận diện {builtinCount} Ngôn ngữ Ký hiệu (1 & 2 bàn tay) qua Camera & MediaPipe 21 3D Landmarks</p>
           </div>
         </div>
 
@@ -975,8 +990,8 @@ function App() {
                   <h2>{currentSign ? currentSign.label_vi : 'Đang chờ nhận diện cử chỉ tay...'}</h2>
                   <div className="sub-en">
                     {currentSign
-                      ? `${currentSign.label_en} • Nhóm: ${currentSign.category}`
-                      : 'Hỗ trợ 36 ngôn ngữ ký hiệu thuộc 7 nhóm chủ đề'}
+                      ? `${currentSign.label_en} • Nhóm: ${currentSign.category}${currentSign.hands === 2 ? ' • 2 bàn tay' : ''}`
+                      : `Hỗ trợ ${builtinCount} ngôn ngữ ký hiệu thuộc ${categoryCount} nhóm chủ đề (1 & 2 bàn tay)`}
                   </div>
                   <div className="how-to-hint">
                     {currentSign
@@ -1243,76 +1258,124 @@ function App() {
         <div className="panel-card full-tab-card">
           <div className="panel-header">
             <div className="panel-title">
-              <span>📖 Từ điển 36 Cử chỉ & Ngôn ngữ Ký hiệu Thông dụng</span>
+              <span>📖 Từ điển {signs.length || 100} Cử chỉ & Ngôn ngữ Ký hiệu Thông dụng</span>
             </div>
-            <div className="category-filter-bar">
-              {categories.map((cat) => (
+            <div className="dictionary-toolbar">
+              <input
+                type="text"
+                className="form-input dictionary-search-input"
+                placeholder="🔍 Tìm ký hiệu (tên Việt, Anh, cách làm)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <div className="btn-group">
+                <button
+                  type="button"
+                  className={`btn btn-sm ${handsFilter === 'all' ? 'btn-active' : ''}`}
+                  onClick={() => setHandsFilter('all')}
+                >
+                  Tất cả ({signs.length})
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${handsFilter === '1' ? 'btn-active' : ''}`}
+                  onClick={() => setHandsFilter('1')}
+                >
+                  🖐️ 1 tay ({signs.filter((s) => s.hands !== 2).length})
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${handsFilter === '2' ? 'btn-active' : ''}`}
+                  onClick={() => setHandsFilter('2')}
+                >
+                  🙌 2 tay ({signs.filter((s) => s.hands === 2).length})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="category-filter-bar">
+            {categories.map((cat) => {
+              const count =
+                cat === 'Tất cả' ? signs.length : signs.filter((s) => s.category === cat).length
+              return (
                 <button
                   key={cat}
                   type="button"
                   className={`btn btn-sm ${selectedCategory === cat ? 'btn-primary' : ''}`}
                   onClick={() => setSelectedCategory(cat)}
                 >
-                  {cat}
+                  {cat} ({count})
                 </button>
-              ))}
-            </div>
+              )
+            })}
           </div>
 
           <div className="dictionary-grid-scroll">
-            <div className="dictionary-grid">
-              {filteredSigns.map((sign) => (
-                <div key={sign.id} className="sign-card">
-                  <div>
-                    <div className="sign-card-top">
-                      <div className="sign-card-title">
-                        <div
-                          className="sign-card-emoji"
-                          style={{
-                            borderColor: sign.color,
-                            background: `${sign.color}20`,
-                          }}
-                        >
-                          {sign.emoji}
+            {filteredSigns.length === 0 ? (
+              <p className="empty-hint-text">
+                Không tìm thấy ký hiệu nào phù hợp với từ khóa "{searchQuery}".
+              </p>
+            ) : (
+              <div className="dictionary-grid">
+                {filteredSigns.map((sign) => (
+                  <div key={sign.id} className="sign-card">
+                    <div>
+                      <div className="sign-card-top">
+                        <div className="sign-card-title">
+                          <div
+                            className="sign-card-emoji"
+                            style={{
+                              borderColor: sign.color,
+                              background: `${sign.color}20`,
+                            }}
+                          >
+                            {sign.emoji}
+                          </div>
+                          <div>
+                            <h3 style={{ fontSize: '0.98rem', fontWeight: 700 }}>
+                              {sign.label_vi}
+                            </h3>
+                            <p style={{ fontSize: '0.78rem', color: '#93c5fd' }}>
+                              {sign.label_en}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <h3 style={{ fontSize: '0.98rem', fontWeight: 700 }}>
-                            {sign.label_vi}
-                          </h3>
-                          <p style={{ fontSize: '0.78rem', color: '#93c5fd' }}>
-                            {sign.label_en}
-                          </p>
+                        <div className="sign-card-badges">
+                          <span className="category-badge">{sign.category}</span>
+                          <span className={`hands-badge ${sign.hands === 2 ? 'two-hands' : ''}`}>
+                            {sign.hands === 2 ? '🙌 2 tay' : '🖐️ 1 tay'}
+                          </span>
                         </div>
                       </div>
-                      <span className="category-badge">{sign.category}</span>
+
+                      <p className="sign-card-desc" style={{ marginTop: '0.6rem' }}>
+                        <strong>Cách thực hiện:</strong> {sign.how_to}
+                      </p>
                     </div>
 
-                    <p className="sign-card-desc" style={{ marginTop: '0.6rem' }}>
-                      <strong>Cách thực hiện:</strong> {sign.how_to}
-                    </p>
-                  </div>
-
-                  <div className="sign-card-actions">
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => speakText(sign.label_vi, 'vi-VN')}
-                    >
-                      🔊 Nghe phát âm
-                    </button>
-                    {sign.is_custom && (
+                    <div className="sign-card-actions">
                       <button
                         type="button"
-                        className="btn btn-sm btn-danger"
-                        onClick={() => handleDeleteCustomSign(sign.id)}
+                        className="btn btn-sm"
+                        onClick={() => speakText(sign.label_vi, 'vi-VN')}
                       >
-                        🗑️ Xóa
+                        🔊 Nghe phát âm
                       </button>
-                    )}
+                      {sign.is_custom && (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-danger"
+                          onClick={() => handleDeleteCustomSign(sign.id)}
+                        >
+                          🗑️ Xóa
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

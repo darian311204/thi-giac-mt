@@ -632,10 +632,48 @@
 }
 
 /* Dictionary Grid */
+.dictionary-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dictionary-search-input {
+  min-width: 240px;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.8rem;
+}
+
 .category-filter-bar {
   display: flex;
   gap: 0.35rem;
   flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.sign-card-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.hands-badge {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.hands-badge.two-hands {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 .dictionary-grid-scroll {
